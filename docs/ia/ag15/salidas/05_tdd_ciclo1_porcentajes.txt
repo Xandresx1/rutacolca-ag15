@@ -1,0 +1,8 @@
+FAILED tests/test_reembolso.py::test_redondeo_mitad_hacia_arriba - AssertionE...
+FAILED tests/test_reembolso.py::test_deriva_a_supervisor_segun_la_politica - ...
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[0-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[-5-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[20000-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100--1-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100-10-lluvia]
+7 failed, 8 passed in 0.03s

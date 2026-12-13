@@ -1,0 +1,99 @@
+.F......FFFFFFF                                                          [100%]
+=================================== FAILURES ===================================
+_____________ test_porcentaje_por_anticipacion_del_cliente[72-100] _____________
+
+horas = 72, pct = 100
+
+    @pytest.mark.parametrize("horas, pct", [(100, 100), (72, 100), (71.9, 50), (24, 50), (23.9, 0), (0, 0)])
+    def test_porcentaje_por_anticipacion_del_cliente(horas, pct):
+>       assert calc("100.00", horas, "cliente")["porcentaje"] == pct
+E       assert 50 == 100
+
+tests/test_reembolso.py:12: AssertionError
+_______________________ test_redondeo_mitad_hacia_arriba _______________________
+
+    def test_redondeo_mitad_hacia_arriba():
+>       assert calc("120.25", 30, "cliente")["monto"] == Decimal("60.13")
+E       AssertionError: assert 60.12 == Decimal('60.13')
+E        +  where Decimal('60.13') = Decimal('60.13')
+
+tests/test_reembolso.py:21: AssertionError
+__________________ test_deriva_a_supervisor_segun_la_politica __________________
+
+    def test_deriva_a_supervisor_segun_la_politica():
+        assert calc("520.00", 5, "clima")["requiere_supervisor"] is True
+>       assert calc("400.00", 80, "cliente")["requiere_supervisor"] is True     # 400 > 300 (AG-13)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert False is True
+
+tests/test_reembolso.py:26: AssertionError
+________________ test_rechaza_entradas_invalidas[0-10-cliente] _________________
+
+monto = '0', horas = 10, motivo = 'cliente'
+
+    @pytest.mark.parametrize("monto, horas, motivo", [("0", 10, "cliente"), ("-5", 10, "cliente"),
+                                                      ("20000", 10, "cliente"), ("100", -1, "cliente"),
+                                                      ("100", 10, "lluvia")])
+    def test_rechaza_entradas_invalidas(monto, horas, motivo):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reembolso.py:34: Failed
+________________ test_rechaza_entradas_invalidas[-5-10-cliente] ________________
+
+monto = '-5', horas = 10, motivo = 'cliente'
+
+    @pytest.mark.parametrize("monto, horas, motivo", [("0", 10, "cliente"), ("-5", 10, "cliente"),
+                                                      ("20000", 10, "cliente"), ("100", -1, "cliente"),
+                                                      ("100", 10, "lluvia")])
+    def test_rechaza_entradas_invalidas(monto, horas, motivo):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reembolso.py:34: Failed
+______________ test_rechaza_entradas_invalidas[20000-10-cliente] _______________
+
+monto = '20000', horas = 10, motivo = 'cliente'
+
+    @pytest.mark.parametrize("monto, horas, motivo", [("0", 10, "cliente"), ("-5", 10, "cliente"),
+                                                      ("20000", 10, "cliente"), ("100", -1, "cliente"),
+                                                      ("100", 10, "lluvia")])
+    def test_rechaza_entradas_invalidas(monto, horas, motivo):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reembolso.py:34: Failed
+_______________ test_rechaza_entradas_invalidas[100--1-cliente] ________________
+
+monto = '100', horas = -1, motivo = 'cliente'
+
+    @pytest.mark.parametrize("monto, horas, motivo", [("0", 10, "cliente"), ("-5", 10, "cliente"),
+                                                      ("20000", 10, "cliente"), ("100", -1, "cliente"),
+                                                      ("100", 10, "lluvia")])
+    def test_rechaza_entradas_invalidas(monto, horas, motivo):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reembolso.py:34: Failed
+________________ test_rechaza_entradas_invalidas[100-10-lluvia] ________________
+
+monto = '100', horas = 10, motivo = 'lluvia'
+
+    @pytest.mark.parametrize("monto, horas, motivo", [("0", 10, "cliente"), ("-5", 10, "cliente"),
+                                                      ("20000", 10, "cliente"), ("100", -1, "cliente"),
+                                                      ("100", 10, "lluvia")])
+    def test_rechaza_entradas_invalidas(monto, horas, motivo):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_reembolso.py:34: Failed
+=========================== short test summary info ============================
+FAILED tests/test_reembolso.py::test_porcentaje_por_anticipacion_del_cliente[72-100]
+FAILED tests/test_reembolso.py::test_redondeo_mitad_hacia_arriba - AssertionE...
+FAILED tests/test_reembolso.py::test_deriva_a_supervisor_segun_la_politica - ...
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[0-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[-5-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[20000-10-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100--1-cliente]
+FAILED tests/test_reembolso.py::test_rechaza_entradas_invalidas[100-10-lluvia]
+8 failed, 7 passed in 0.04s
