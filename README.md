@@ -25,3 +25,4 @@ python -m pytest -q tests                                     # nuestra versión
 python calidad/verificar.py rutacolca.reembolso               # 7/7
 ```
 
+
