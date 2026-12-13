@@ -24,3 +24,4 @@ python calidad/verificar.py borrador_ia.reembolso_v0          # 2/7
 python -m pytest -q tests                                     # nuestra versión: 15 passed
 python calidad/verificar.py rutacolca.reembolso               # 7/7
 ```
+
